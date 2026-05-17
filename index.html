@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Drone Flight Simulation</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div id="canvas-container"></div>
+    
+    <div id="hud-container">
+        <div class="hud-header">
+            <h1>DRONE SIM <span>v1.0</span></h1>
+            <div class="status-indicator">
+                <div class="led green"></div>
+                <span>SYSTEM ONLINE</span>
+            </div>
+        </div>
+
+        <div class="telemetry">
+            <div class="data-box">
+                <span class="label">ALTITUDE</span>
+                <span class="value" id="alt-val">0.00</span>
+                <span class="unit">M</span>
+            </div>
+            <div class="data-box">
+                <span class="label">SPEED</span>
+                <span class="value" id="spd-val">0.00</span>
+                <span class="unit">KM/H</span>
+            </div>
+            <div class="data-box">
+                <span class="label">PITCH</span>
+                <span class="value" id="pitch-val">0.0</span>
+                <span class="unit">DEG</span>
+            </div>
+            <div class="data-box">
+                <span class="label">ROLL</span>
+                <span class="value" id="roll-val">0.0</span>
+                <span class="unit">DEG</span>
+            </div>
+        </div>
+
+        <div class="controls-overlay">
+            <h3>FLIGHT CONTROLS</h3>
+            <div class="control-grid">
+                <div class="ctrl-item"><kbd>W</kbd> <kbd>S</kbd> Pitch (Forward/Back)</div>
+                <div class="ctrl-item"><kbd>A</kbd> <kbd>D</kbd> Roll (Left/Right)</div>
+                <div class="ctrl-item"><kbd>Q</kbd> <kbd>E</kbd> Yaw (Turn Left/Right)</div>
+                <div class="ctrl-item"><kbd>Shift</kbd> Throttle Up</div>
+                <div class="ctrl-item"><kbd>Space</kbd> Throttle Down</div>
+            </div>
+        </div>
+        
+        <div class="crosshair">
+            <div class="ch-h"></div>
+            <div class="ch-v"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
